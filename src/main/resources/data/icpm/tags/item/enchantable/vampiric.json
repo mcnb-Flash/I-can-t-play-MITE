@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:enchantable/melee_weapon",
+    "icpm:adamantium_scythe",
+    "icpm:adamantium_sword",
+    "icpm:ancient_metal_scythe",
+    "icpm:ancient_metal_sword",
+    "icpm:copper_scythe",
+    "icpm:gold_scythe",
+    "icpm:iron_scythe",
+    "icpm:netherite_scythe",
+    "icpm:rusted_iron_scythe",
+    "icpm:rusted_iron_sword"
+  ]
+}

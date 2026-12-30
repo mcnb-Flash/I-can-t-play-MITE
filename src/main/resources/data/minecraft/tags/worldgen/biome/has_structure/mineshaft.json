@@ -1,0 +1,8 @@
+{
+  "_comment": "R196 BiomeGenBase.canHaveMineshafts (BiomeGenBase.java:341-343) = isHillyOrMountainous (extremeHills/iceMountains/desertHills/forestHills/taigaHills/extremeHillsEdge/jungleHills)。1.21.11 群系重构后对应 is_mountain + is_hill 两个 tag。旧文件 has_structure_mineshaft.json 为下划线死路径，vanilla structure 实际引用 #minecraft:has_structure/mineshaft，已改到正确路径。",
+  "replace": true,
+  "values": [
+    "#minecraft:is_mountain",
+    "#minecraft:is_hill"
+  ]
+}
