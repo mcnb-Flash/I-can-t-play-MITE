@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "minecraft:building",
+  "key": {
+    "#": {
+      "item": "icpm:adamantium_ingot"
+    }
+  },
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "result": {
+    "count": 1,
+    "id": "icpm:adamantium_block"
+  }
+}

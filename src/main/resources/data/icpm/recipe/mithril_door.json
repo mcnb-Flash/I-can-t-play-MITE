@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "??",
+    "??",
+    "??"
+  ],
+  "key": {
+    "?": {
+      "item": "icpm:mithril_ingot"
+    }
+  },
+  "result": {
+    "id": "icpm:mithril_door",
+    "count": 1
+  }
+}

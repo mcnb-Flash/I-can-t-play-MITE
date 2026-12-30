@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "minecraft:building",
+  "ingredients": [
+    {
+      "item": "icpm:adamantium_block"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "icpm:adamantium_ingot"
+  }
+}

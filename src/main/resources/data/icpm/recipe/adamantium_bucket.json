@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "N N",
+    " N "
+  ],
+  "key": {
+    "N": {
+      "item": "icpm:adamantium_ingot"
+    }
+  },
+  "result": {
+    "id": "icpm:adamantium_bucket",
+    "count": 1
+  }
+}

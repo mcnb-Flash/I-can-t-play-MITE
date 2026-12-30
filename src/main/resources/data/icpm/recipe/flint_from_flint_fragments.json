@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "icpm:flint_fragment"
+    }
+  },
+  "result": {
+    "id": "minecraft:flint",
+    "count": 1
+  }
+}

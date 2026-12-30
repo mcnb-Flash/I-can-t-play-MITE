@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "id": "icpm",
+  "version": "${version}",
+  "name": "I can't play mite",
+  "description": "A hardcore survival mod for Minecraft 1.21.1 fabric.",
+  "authors": [
+    "mcnb_Flash  DeepSeekAI"
+  ],
+  "license": "CC0-1.0",
+  "icon": "assets/icpm/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      {
+        "value": "name.icpm.ICPM",
+        "adapter": "kotlin"
+      }
+    ],
+    "client": [
+      {
+        "value": "name.icpm.client.ICPMClient",
+        "adapter": "kotlin"
+      }
+    ],
+    "jei": [
+      {
+        "value": "name.icpm.jei.ICPMJeiPlugin",
+        "adapter": "kotlin"
+      }
+    ]
+  },
+  "mixins": [
+    "icpm.mixins.json",
+    {
+      "config": "icpm.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*",
+    "fabric-language-kotlin": "*"
+  }
+}

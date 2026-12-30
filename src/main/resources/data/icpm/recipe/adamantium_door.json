@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "??",
+    "??",
+    "??"
+  ],
+  "key": {
+    "?": {
+      "item": "icpm:adamantium_ingot"
+    }
+  },
+  "result": {
+    "id": "icpm:adamantium_door",
+    "count": 1
+  }
+}

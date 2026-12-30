@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " ? ",
+    "? ?",
+    " ? "
+  ],
+  "key": {
+    "?": {
+      "item": "icpm:mithril_nugget"
+    }
+  },
+  "result": {
+    "id": "icpm:mithril_chain",
+    "count": 1
+  }
+}

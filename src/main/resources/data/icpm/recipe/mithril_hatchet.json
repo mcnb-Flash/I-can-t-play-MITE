@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "IS",
+    "S "
+  ],
+  "key": {
+    "I": {
+      "item": "icpm:mithril_ingot"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "id": "icpm:mithril_hatchet",
+    "count": 1
+  }
+}

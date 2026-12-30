@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " ? ",
+    "? ?",
+    " ? "
+  ],
+  "key": {
+    "?": {
+      "item": "icpm:silver_nugget"
+    }
+  },
+  "result": {
+    "id": "icpm:silver_chain",
+    "count": 1
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "icpm:adamantium_ingot"
+    }
+  ],
+  "result": {
+    "id": "icpm:adamantium_nugget",
+    "count": 9
+  }
+}

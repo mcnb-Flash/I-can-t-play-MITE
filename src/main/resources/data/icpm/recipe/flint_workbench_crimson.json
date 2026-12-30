@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "FS",
+    "s#"
+  ],
+  "key": {
+    "F": {
+      "item": "minecraft:flint"
+    },
+    "S": {
+      "tag": "icpm:cords"
+    },
+    "s": {
+      "item": "minecraft:stick"
+    },
+    "#": {
+      "item": "minecraft:crimson_stem"
+    }
+  },
+  "result": {
+    "id": "icpm:flint_workbench",
+    "count": 1,
+    "components": {
+      "minecraft:block_state": {
+        "wood": "9"
+      }
+    }
+  }
+}

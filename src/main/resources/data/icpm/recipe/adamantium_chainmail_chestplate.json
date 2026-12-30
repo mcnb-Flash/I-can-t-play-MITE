@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "C C",
+    "CCC",
+    "CCC"
+  ],
+  "key": {
+    "C": {
+      "item": "icpm:adamantium_chain"
+    }
+  },
+  "result": {
+    "id": "icpm:adamantium_chainmail_chestplate",
+    "count": 1
+  }
+}

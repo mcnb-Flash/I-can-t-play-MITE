@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "  /",
+    " /|",
+    "/?|"
+  ],
+  "key": {
+    "/": {
+      "item": "minecraft:stick"
+    },
+    "|": {
+      "item": "minecraft:string"
+    },
+    "?": {
+      "item": "icpm:obsidian_shard"
+    }
+  },
+  "result": {
+    "id": "icpm:obsidian_fishing_rod",
+    "count": 1
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "FC",
+    "S "
+  ],
+  "key": {
+    "F": {
+      "item": "minecraft:flint"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    },
+    "C": {
+      "tag": "icpm:cords"
+    }
+  },
+  "result": {
+    "id": "icpm:flint_knife",
+    "count": 1
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "III",
+    "I I"
+  ],
+  "key": {
+    "I": {
+      "item": "icpm:adamantium_ingot"
+    }
+  },
+  "result": {
+    "id": "icpm:adamantium_helmet",
+    "count": 1
+  }
+}

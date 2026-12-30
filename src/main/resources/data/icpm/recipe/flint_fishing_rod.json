@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "  /",
+    " /|",
+    "/?|"
+  ],
+  "key": {
+    "/": {
+      "item": "minecraft:stick"
+    },
+    "|": {
+      "tag": "icpm:cords"
+    },
+    "?": {
+      "item": "icpm:flint_fragment"
+    }
+  },
+  "result": {
+    "id": "icpm:flint_fishing_rod",
+    "count": 1
+  }
+}

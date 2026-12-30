@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "icpm:flour"
+    },
+    {
+      "item": "icpm:water_bowl"
+    }
+  ],
+  "result": {
+    "id": "icpm:dough",
+    "count": 1
+  }
+}

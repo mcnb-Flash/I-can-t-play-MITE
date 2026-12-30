@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "N"
+  ],
+  "key": {
+    "N": {
+      "item": "icpm:copper_nugget"
+    }
+  },
+  "result": {
+    "id": "icpm:copper_coin",
+    "count": 1
+  }
+}

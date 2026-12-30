@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "icpm:quartz_shard"
+    }
+  },
+  "result": {
+    "id": "minecraft:quartz",
+    "count": 1
+  }
+}

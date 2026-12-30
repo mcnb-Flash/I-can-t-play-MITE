@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "icpm:flint_fragment"
+    },
+    {
+      "item": "icpm:flint_fragment"
+    },
+    {
+      "item": "icpm:flint_fragment"
+    },
+    {
+      "item": "icpm:flint_fragment"
+    }
+  ],
+  "result": {
+    "id": "minecraft:flint",
+    "count": 1
+  }
+}

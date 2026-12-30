@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "cookingtime": 600,
+  "experience": 0.2,
+  "ingredient": {
+    "item": "icpm:worm"
+  },
+  "result": {
+    "id": "icpm:cooked_worm"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "icpm:copper_chain"
+    }
+  ],
+  "result": {
+    "id": "icpm:copper_nugget",
+    "count": 4
+  }
+}

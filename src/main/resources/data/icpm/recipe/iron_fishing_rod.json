@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "  /",
+    " /|",
+    "/?|"
+  ],
+  "key": {
+    "/": {
+      "item": "minecraft:stick"
+    },
+    "|": {
+      "item": "minecraft:string"
+    },
+    "?": {
+      "item": "minecraft:iron_nugget"
+    }
+  },
+  "result": {
+    "id": "icpm:iron_fishing_rod",
+    "count": 1
+  }
+}

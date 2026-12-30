@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "minecraft:clay"
+    }
+  },
+  "result": {
+    "id": "icpm:clay_furnace",
+    "count": 1
+  }
+}
