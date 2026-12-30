@@ -1,0 +1,91 @@
+{
+  "mob.ghoul.say": {
+    "category": "hostile",
+    "sounds": [
+      "icpm:mob/ghoul/say1",
+      "icpm:mob/ghoul/say2"
+    ]
+  },
+  "mob.ghoul.hurt": {
+    "category": "hostile",
+    "sounds": [
+      "icpm:mob/ghoul/hurt1",
+      "icpm:mob/ghoul/hurt2"
+    ]
+  },
+  "mob.ghoul.death": {
+    "category": "hostile",
+    "sounds": [
+      "icpm:mob/ghoul/death"
+    ]
+  },
+  "mob.wight.say": {
+    "category": "hostile",
+    "sounds": [
+      "icpm:mob/wight/say1",
+      "icpm:mob/wight/say2"
+    ]
+  },
+  "mob.wight.hurt": {
+    "category": "hostile",
+    "sounds": [
+      "icpm:mob/wight/hurt1",
+      "icpm:mob/wight/hurt2"
+    ]
+  },
+  "mob.wight.death": {
+    "category": "hostile",
+    "sounds": [
+      "icpm:mob/wight/death"
+    ]
+  },
+  "mob.shadow.say": {
+    "category": "hostile",
+    "sounds": [
+      "icpm:mob/shadow/say1",
+      "icpm:mob/shadow/say2",
+      "icpm:mob/shadow/say3"
+    ]
+  },
+  "mob.shadow.hurt": {
+    "category": "hostile",
+    "sounds": [
+      "icpm:mob/shadow/hurt1",
+      "icpm:mob/shadow/hurt2"
+    ]
+  },
+  "mob.shadow.death": {
+    "category": "hostile",
+    "sounds": [
+      "icpm:mob/shadow/death1",
+      "icpm:mob/shadow/death2"
+    ]
+  },
+  "mob.hellhound.say": {
+    "category": "hostile",
+    "sounds": [
+      "icpm:mob/hellhound/say1",
+      "icpm:mob/hellhound/say2",
+      "icpm:mob/hellhound/say3"
+    ]
+  },
+  "mob.hellhound.hurt": {
+    "category": "hostile",
+    "sounds": [
+      "icpm:mob/hellhound/hurt1",
+      "icpm:mob/hellhound/hurt2"
+    ]
+  },
+  "mob.hellhound.death": {
+    "category": "hostile",
+    "sounds": [
+      "icpm:mob/hellhound/death"
+    ]
+  },
+  "mob.hellhound.breath": {
+    "category": "hostile",
+    "sounds": [
+      "icpm:mob/hellhound/breath"
+    ]
+  }
+}

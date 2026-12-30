@@ -1,0 +1,18 @@
+[
+  {
+    "modid": "icpm",
+    "name": "ICPM (I can't play MITE)",
+    "description": "MITE/R196 机制移植到 Minecraft 1.12.2（Forge）。与 1.20.1 / 1.21.11 两端同源。",
+    "version": "${version}",
+    "mcversion": "${mcversion}",
+    "url": "",
+    "updateUrl": "",
+    "authorList": [
+      "ICPM"
+    ],
+    "credits": "MITE (R196) 机制移植",
+    "logoFile": "",
+    "screenshots": [],
+    "dependencies": []
+  }
+]

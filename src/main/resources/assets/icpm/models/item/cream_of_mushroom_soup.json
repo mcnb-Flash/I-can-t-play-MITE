@@ -1,0 +1,6 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "icpm:items/cream_of_mushroom_soup"
+  }
+}

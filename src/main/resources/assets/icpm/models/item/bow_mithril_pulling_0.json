@@ -1,0 +1,6 @@
+{
+  "parent": "icpm:item/bow_mithril",
+  "textures": {
+    "layer0": "icpm:items/bow_mithril_pulling_0"
+  }
+}

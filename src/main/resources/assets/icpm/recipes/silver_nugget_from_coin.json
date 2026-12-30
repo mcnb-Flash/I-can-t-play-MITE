@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "icpm:silver_coin"
+    }
+  ],
+  "result": {
+    "item": "icpm:silver_nugget",
+    "count": 1
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "?"
+  ],
+  "key": {
+    "?": {
+      "item": "icpm:gold_chain"
+    }
+  },
+  "result": {
+    "item": "minecraft:gold_nugget",
+    "count": 4
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "icpm:item/ancient_metal_bow",
+  "textures": {
+    "layer0": "icpm:items/ancient_metal_bow_pulling_0"
+  }
+}

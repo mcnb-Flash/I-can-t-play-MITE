@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " ?",
+    "? "
+  ],
+  "key": {
+    "?": {
+      "item": "icpm:silver_ingot"
+    }
+  },
+  "result": {
+    "item": "icpm:silver_shears",
+    "count": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "XXX",
+    "X X",
+    "X X"
+  ],
+  "key": {
+    "X": {
+      "item": "icpm:mithril_chain"
+    }
+  },
+  "result": {
+    "item": "icpm:mithril_chainmail_leggings",
+    "count": 1
+  }
+}

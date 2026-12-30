@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "XXX",
+    "XXX",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "icpm:silver_ingot"
+    }
+  },
+  "result": {
+    "item": "icpm:silver_block",
+    "count": 1
+  }
+}

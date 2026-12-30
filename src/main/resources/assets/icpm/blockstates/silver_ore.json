@@ -1,0 +1,9 @@
+{
+  "variants": {
+    "normal": [
+      {
+        "model": "icpm:silver_ore"
+      }
+    ]
+  }
+}

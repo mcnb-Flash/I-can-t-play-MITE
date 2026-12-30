@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "X X",
+    "X X"
+  ],
+  "key": {
+    "X": {
+      "item": "icpm:rusted_iron_chain"
+    }
+  },
+  "result": {
+    "item": "icpm:rusted_iron_chainmail_boots",
+    "count": 1
+  }
+}

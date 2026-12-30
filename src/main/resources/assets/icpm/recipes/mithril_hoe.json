@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "??",
+    " /",
+    " /"
+  ],
+  "key": {
+    "?": {
+      "item": "icpm:mithril_ingot"
+    },
+    "/": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "item": "icpm:mithril_hoe",
+    "count": 1
+  }
+}

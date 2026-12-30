@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "icpm:ancient_metal_block"
+    }
+  ],
+  "result": {
+    "item": "icpm:ancient_metal_ingot",
+    "count": 9
+  }
+}

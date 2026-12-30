@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "icpm:mithril_block"
+    }
+  ],
+  "result": {
+    "item": "icpm:mithril_ingot",
+    "count": 9
+  }
+}

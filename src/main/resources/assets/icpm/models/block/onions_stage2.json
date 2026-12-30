@@ -1,0 +1,6 @@
+{
+  "parent": "block/crop",
+  "textures": {
+    "crop": "icpm:blocks/onions_stage2"
+  }
+}

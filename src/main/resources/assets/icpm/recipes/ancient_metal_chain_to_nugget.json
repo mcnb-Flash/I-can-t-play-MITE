@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "?"
+  ],
+  "key": {
+    "?": {
+      "item": "icpm:ancient_metal_chain"
+    }
+  },
+  "result": {
+    "item": "icpm:ancient_metal_nugget",
+    "count": 4
+  }
+}

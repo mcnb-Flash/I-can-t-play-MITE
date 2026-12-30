@@ -1,0 +1,31 @@
+# caches / build outputs
+.gradle/
+.kotlin/
+build/
+out/
+run/
+logs/
+.idea/
+*.iml
+
+# local scratch, logs, docs, backups (not part of the build)
+/*.log
+/*.txt
+/*.md
+/*.zip
+/*.bak
+/*.bak.*
+/_*/
+/tmp_*
+/*.py
+/*.ps1
+/.icpm_bak_*
+/ICPM_1.12.2_resourcepack/
+/assets/
+/data/
+/META-INF/
+
+/tools/
+/name/
+/*.icpm_bak
+/*.class

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "# ",
+    "- ",
+    "-s"
+  ],
+  "key": {
+    "#": {
+      "item": "icpm:flint_rock"
+    },
+    "-": {
+      "item": "minecraft:stick"
+    },
+    "s": {
+      "item": "icpm:sinew"
+    }
+  },
+  "result": {
+    "item": "icpm:flint_shovel",
+    "count": 1
+  }
+}

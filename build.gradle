@@ -1,0 +1,185 @@
+// ICPM 1.12.2 —— Forge 1.12.2 移植工程（groundwork）
+//
+// 与 1.20.1 端的差异（有意为之，为 1.12.2 特性所迫）：
+//  1) 构建链：ForgeGradle 2.1-SNAPSHOT + Gradle 4.10.3 + JDK 8（1.12.2 运行时为 Java 8）
+//     1.20.1 端是 FG 6 + Gradle 8.5 + JDK 17。
+//  2) 映射：1.12.2 无 official 映射，用社区 stable_39（1.20.1 端用 official）。
+//  3) 注入逻辑改由 MixinBooter 提供的 mixin 实现（见 name.icpm.mixin，配置见 mixins.icpm.json），
+//     对应 1.20.1 端的 137 条 mixin。原 ASM transformer 兼容层已整体移除。
+//  4) 源码语言：Java 8 优先（1.20.1 端 Kotlin 占比 47.9%，1.12.2 侧按纯 Java 重写以便移植）。
+//
+// 依赖仓库：Forge maven 必需；Central/插件门户用于三方件（国内走阿里云镜像加速）。
+
+buildscript {
+    repositories {
+        maven { url = 'https://maven.minecraftforge.net' }
+        maven { url = 'https://maven.aliyun.com/repository/public' }
+        maven { url = 'https://maven.aliyun.com/repository/gradle-plugin' }
+        mavenCentral()
+        gradlePluginPortal()
+    }
+    dependencies {
+        // FG 2.1-SNAPSHOT(2021) 查 de/oceanlabs/mcp/versions.json 时用 "1.12.2" 作键，
+        // 而该表已把 1.12.2 的映射改挂到 "1.12" 下（MC 仓库改名），故 FG2.1 报
+        // "There are no mappings for MC 1.12.2"。改用仍维护 1.12.2 的 FG 2.3。
+        classpath 'net.minecraftforge.gradle:ForgeGradle:2.3-SNAPSHOT'
+    }
+}
+
+apply plugin: 'net.minecraftforge.gradle.forge'
+
+version = '1.0.9-forge-1.12.2'
+group = 'name.icpm'
+archivesBaseName = 'ICPM'
+
+sourceCompatibility = 1.8
+targetCompatibility = 1.8
+
+minecraft {
+    // 注意：1.12.2 的 14.23.5.2860+ 已不再发布 userdev 工件（FG2 的 extractUserdev 会 404），
+    // 故用仍带 forge-*-userdev.jar 的 14.23.5.2847。
+    version = '1.12.2-14.23.5.2847'
+    runDir = 'run'
+    mappings = 'stable_39'
+    makeObfSourceJar = false
+}
+
+repositories {
+    maven { url = 'https://maven.minecraftforge.net' }
+    maven { url = 'https://maven.aliyun.com/repository/public' }
+    mavenCentral()
+}
+
+dependencies {
+    // Mixin：1.12.2 本身没有原生 mixin，靠 MixinBooter（1.12.2 版）提供 agent/插件支持。
+    // 运行期由 MixinBooter 自带 mixin 库，故这里只需编译期依赖。
+    // 注意：org.spongepowered 仓库在本地网络不可达，但 Gradle 缓存里已有 0.8.5
+    // （1.20.1 端用的同一版本）→ 直接按文件引用，保证离线也能编译。
+    compileOnly fileTree(dir: new File(System.getProperty('user.home'),
+            '.gradle/caches/modules-2/files-2.1/org.spongepowered/mixin/0.8.5'),
+            include: '**/mixin-0.8.5.jar')
+}
+
+processResources {
+    inputs.property 'version', project.version
+    inputs.property 'mcversion', project.minecraft.version
+
+    from(sourceSets.main.resources.srcDirs) {
+        include 'mcmod.info'
+        expand 'version': project.version, 'mcversion': project.minecraft.version
+    }
+    from(sourceSets.main.resources.srcDirs) {
+        exclude 'mcmod.info'
+    }
+}
+
+jar {
+    manifest {
+        // MixinBooter / Mixin 通过 manifest 发现本模组的 mixin 配置
+        attributes('MixinConfigs': 'mixins.icpm.json')
+    }
+}
+
+// 1.12.2 没有 DataComponents / 1.21 生态 API；本工程以「移植 ICPM 机制到 1.12.2」为目标，
+// 不追求与 1.20.1 端代码结构逐行一致。
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+    // 关闭 Mixin 注解处理器（AP）：FG 2.3 不向 AP 提供 SRG 映射，AP 会报
+    // "Unable to locate obfuscation mapping for @Inject target ..."。
+    // 本工程的 mixin refmap 手工维护（见 src/main/resources/mixins.icpm.refmap.json），故不需要 AP。
+    options.compilerArgs << '-proc:none'
+}
+
+// 调试辅助：打印编译类路径中的 MC / Forge jar（用于 javap 实测 1.12.2 API）
+// 注意：FG 2.3 没有 configurations.minecraft（FG2.1 才有），故用 compile / runtimeClasspath。
+task printMcJars {
+    doLast {
+        configurations.compile.each { println "CMP: " + it }
+        configurations.runtimeClasspath.each { println "RUN: " + it }
+    }
+}
+
+// 1.12.2 的 mixin 支持由 MixinBooter 提供（1.12.2 版，自带 mixin 库 + Premain-Class）。
+// 在 FG 的开发环境里，mods 由 mod classloader 加载，MixinBooter 以 coremod 方式初始化时
+// 找不到自身类（ClassNotFoundException: zone.rong.mixinbooter.service.ClassLoadTracer）
+// → 必须以 javaagent 方式启动（正式 1.12.2 启动器里整个 mods 目录都在 classpath 上，可走 coremod 路径）。
+// 另：放在 run/mods/ 会与 FG 开发环境的 classpath 重复计入 → DuplicateModsFoundException，
+// 故 jar 放在 libs/，并显式加入 runServer 的 classpath（FML 只会计一次）。
+runServer {
+    def mixinBooter = file('libs/!mixinbooter-11.18.jar')
+    if (mixinBooter.exists()) {
+        jvmArgs "-javaagent:${mixinBooter.absolutePath}"
+        classpath += files(mixinBooter)
+    }
+    // dev 环境运行期 classpath 缺 terminalconsoleappender（提供 TerminalConsole appender +
+    // LoggerNamePatternSelector），导致 Forge 自带的 log4j2.xml 加载失败、所有 FML 致命异常被吞
+    // （只剩 "Exception in thread main" 无堆栈，无法定位崩溃）。显式补回该 jar 让 dev log4j 正常
+    // 工作，从而能验证 mixin 注入与运行时行为。动态定位缓存里的 jar（不写死 hash），找不到则跳过。
+    def tcaDir = file("${System.properties['user.home']}/.gradle/caches/modules-2/files-2.1/net.minecrell/terminalconsoleappender")
+    def tcaFiles = tcaDir.exists() ? fileTree(tcaDir).include('**/terminalconsoleappender-*.jar') : files()
+    def tca = tcaFiles.isEmpty() ? null : tcaFiles.first()
+    if (tca != null) { classpath += files(tca) }
+    // ---- reobf 强制（第二十九批实测坑，勿删）----
+    //
+    // FG2 的 runServer **默认不依赖 reobfJar**，且 reobfJar 与 jar 输出同一路径
+    // （build/libs/<name>.jar）→ 任何一次单独的 `jar` 任务重跑都会把 reobf 后的产物
+    // 覆盖回「未 reobf」版本。发布用的 jar 必须是 reobf 版本（SRG 名），
+    // 故：runServer 显式 dependsOn reobfJar，保证
+    //   jar → reobfJar → runServer 的顺序，classpath 上的 jar 一定是 reobf 后的版本。
+    //
+    // 注：1.12.2 **运行期** MC 类名形态（第二十九批实测，勿凭记忆改）：
+    //   FG2 dev 环境是 deobf 环境（debug.log: "[FML] Managed to load a deobfuscated
+    //   Minecraft name ... Skipping runtime deobfuscation"），
+    //   运行期 MC 类的方法名是 **MCP 名**（如 Potion.getAttributeModifierAmount），
+    //   且 FML 会把 mod jar 里的 SRG 名**反 remap 回 MCP 名**（Srg2McpRemapper）。
+    //   → 所以「自有类写 MCP 名调用」在运行期是能命中的；
+    //     reobf 的作用是产出**发布用**的 SRG 名 jar，二者不冲突。
+    //   → 真正的运行期崩服原因永远是「调了运行期不存在的 MC 方法」，
+    //     详见 .workbuddy/memory/2026-10-25.md 第二十九批。
+    dependsOn 'reobfJar'
+    // ---- FML 缺注册项交互询问（第三十批实测坑）----
+    //
+    // 若存档里存在本版本已移除的注册项（如 1.0.6 的 icpm:rusted_iron_block，
+    // R196 无 blockRustedIron 故 1.0.7 移除），FML 会打印
+    // "Run the command /fml confirm or /fml cancel to proceed" 并**阻塞等待 stdin**，
+    // 专用服（无 stdin）→ 启动永久挂起（本次实测 timeout 420s 被打断，exit 124）。
+    // 预置 -Dfml.queryResult=confirm → 自动确认并移除缺失项（Forge 会自动备份存档）。
+    systemProperty 'fml.queryResult', 'confirm'
+}
+
+// reobf 自检：确认 build/libs 里的 jar 确实是 reobf（SRG 名）后的版本。
+// 未 reobf 的 jar 是纯编译产物（MCP 名），不是发布可用形态 —— 故在打包后自动拦截。
+task verifyReobf {
+    dependsOn 'reobfJar'
+    doLast {
+        def jarFile = file("${buildDir}/libs/${archivesBaseName}-${version}.jar")
+        if (!jarFile.exists()) {
+            throw new GradleException("verifyReobf: 找不到 ${jarFile}")
+        }
+        def probe = 'name/icpm/feature/armor/ICPMFreeActionHooks.class'
+        def zip = new java.util.zip.ZipFile(jarFile)
+        try {
+            def entry = zip.getEntry(probe)
+            if (entry == null) {
+                throw new GradleException("verifyReobf: jar 内缺少 ${probe}")
+            }
+            def bytes = zip.getInputStream(entry).bytes
+            def text = new String(bytes, 'ISO-8859-1')
+            // 已 reobf 的标志：MC 方法调用点变成 SRG 名（func_xxx）。
+            // 探针取 ICPMFreeActionHooks 里实际调用的 MC 方法：
+            //   func_185284_a = EnchantmentHelper.getMaxEnchantmentLevel
+            //   func_77506_a   = EntityPlayer.getInventory
+            // 未 reobf 时这些位置会是 MCP 名（getMaxEnchantmentLevel / getInventory）。
+            boolean hasSrg = text.contains('func_185284_a') || text.contains('func_77506_a')
+            boolean hasMcp = text.contains('getMaxEnchantmentLevel')
+            if (!hasSrg || hasMcp) {
+                throw new GradleException(
+                        "verifyReobf: jar 未正确 reobf（hasSrg=${hasSrg}, hasMcp=${hasMcp}）。" +
+                        "发布用 jar 必须是 SRG 名（reobf 后）版本。")
+            }
+            logger.lifecycle("verifyReobf: OK —— ${jarFile.name} 已是 SRG 名版本")
+        } finally {
+            zip.close()
+        }
+    }
+}

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "Xs",
+    "# "
+  ],
+  "key": {
+    "X": {
+      "item": "icpm:flint_rock"
+    },
+    "#": {
+      "item": "minecraft:stick"
+    },
+    "s": {
+      "item": "icpm:sinew"
+    }
+  },
+  "result": {
+    "item": "icpm:flint_knife",
+    "count": 1
+  }
+}

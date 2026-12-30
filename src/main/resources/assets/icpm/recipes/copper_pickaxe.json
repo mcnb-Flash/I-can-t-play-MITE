@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "???",
+    " / ",
+    " / "
+  ],
+  "key": {
+    "?": {
+      "item": "icpm:copper_ingot"
+    },
+    "/": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "item": "icpm:copper_pickaxe",
+    "count": 1
+  }
+}

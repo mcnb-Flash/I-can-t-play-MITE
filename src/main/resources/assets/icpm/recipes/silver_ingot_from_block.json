@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "icpm:silver_block"
+    }
+  ],
+  "result": {
+    "item": "icpm:silver_ingot",
+    "count": 9
+  }
+}
