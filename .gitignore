@@ -1,0 +1,21 @@
+# caches / build outputs
+.gradle/
+.kotlin/
+build/
+out/
+run/
+logs/
+.idea/
+*.iml
+
+# local scratch, logs, docs, backups (not part of the build)
+/*.log
+/*.txt
+/*.md
+/*.zip
+/*.bak
+/*.bak.*
+/_*/
+/tmp_*
+/*.py
+/*.ps1

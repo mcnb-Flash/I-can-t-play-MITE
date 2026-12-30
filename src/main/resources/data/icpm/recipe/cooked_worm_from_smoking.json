@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smoking",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 0.2,
+  "ingredient": {
+    "item": "icpm:worm"
+  },
+  "result": {
+    "item": "icpm:cooked_worm"
+  }
+}

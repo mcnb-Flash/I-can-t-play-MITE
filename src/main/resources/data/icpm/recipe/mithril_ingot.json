@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "NNN",
+    "NNN",
+    "NNN"
+  ],
+  "key": {
+    "N": {
+      "item": "icpm:mithril_nugget"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "icpm:mithril_ingot"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "icpm:netherite_stone_bucket"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "item": "icpm:netherite_bucket"
+  }
+}

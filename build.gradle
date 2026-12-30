@@ -1,0 +1,104 @@
+// ICPM · Forge 1.20.1 构建脚本（Groovy DSL —— ForgeGradle 原生语法，避免 Kotlin DSL 访问器缺失）
+buildscript {
+    repositories {
+        maven { url = 'https://maven.minecraftforge.net/' }
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'net.minecraftforge.gradle:ForgeGradle:6.0.54'
+        classpath 'org.jetbrains.kotlin:kotlin-gradle-plugin:2.0.21'
+    }
+}
+
+apply plugin: 'net.minecraftforge.gradle'
+apply plugin: 'org.jetbrains.kotlin.jvm'
+
+// 产物名统一为 ICPM-<mod_version>-<MC版本>-<加载器>（mod_version 已含 MC 版本与加载器）
+version = mod_version
+group = maven_group
+
+base {
+    archivesName = 'ICPM'
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+minecraft {
+    // 官方 Mojang 映射：与 1.21.1 两棵树同映射体系，源码移植最直接
+    mappings channel: 'official', version: '1.20.1'
+
+    runs {
+        client {
+            workingDirectory project.file('run')
+            property 'forge.logging.markers', 'REGISTRIES'
+            property 'forge.logging.console.level', 'debug'
+            mods {
+                icpm {
+                    source sourceSets.main
+                }
+            }
+        }
+        server {
+            workingDirectory project.file('run')
+            property 'forge.logging.markers', 'REGISTRIES'
+            property 'forge.logging.console.level', 'debug'
+            mods {
+                icpm {
+                    source sourceSets.main
+                }
+            }
+        }
+    }
+}
+
+repositories {
+    maven { url = 'https://maven.minecraftforge.net/' }
+    mavenCentral()
+    maven {
+        name = 'KotlinForForge'
+        url = 'https://thedarkcolour.github.io/KotlinForForge/'
+        content { includeGroup 'thedarkcolour' }
+    }
+}
+
+dependencies {
+    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+    // Kotlin for Forge（Forge 端 Kotlin 运行时前置；本模组源码仅用原版 Forge API，不依赖 KFF DSL）
+    // 同时作为 Kotlin 标准库的运行时提供方：mods.toml 已将 kotlinforforge 声明为强制依赖，
+    // 因此运行期 kotlin.* 由 KFF 的模块提供，ICPM 切勿再自带 kotlin-stdlib，否则与 KFF 形成
+    // JPMS 拆分包（kotlin.coroutines），导致 mafglib 等依赖 Kotlin 的模组在加载时抛 ResolutionException。
+    implementation 'thedarkcolour:kotlinforforge:4.11.0'
+    // 仅编译期需要 kotlin-stdlib（源码只用基础库，无 kotlinx 依赖）；运行期由 KFF 提供，故用 compileOnly，
+    // 绝不打进产物。
+    compileOnly 'org.jetbrains.kotlin:kotlin-stdlib:2.0.21'
+}
+
+compileKotlin {
+    kotlinOptions.jvmTarget = '17'
+}
+
+compileJava {
+    options.encoding = 'UTF-8'
+}
+
+// Mixin：Forge 1.20.1 由 mods.toml 的 [[mixins]] 发现，ForgeGradle 负责 AP/refmap
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+tasks.named('jar') {
+    exclude 'fabric.mod.json'
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    // 注意：不再把 kotlin-stdlib 打进产物（原先的 jarJar + from() 会引入 kotlin/coroutines 等包，
+    // 与强制依赖 kotlinforforge 提供的同名包冲突，触发 JPMS ResolutionException）。运行期 kotlin.* 由 KFF 提供。
+    manifest {
+        attributes(
+            'Specification-Title'  : 'icpm',
+            'Specification-Vendor' : 'mcnb_flash',
+            'Specification-Version' : '1',
+            'Implementation-Title' : 'ICPM',
+            'Implementation-Version': project.version,
+            'Implementation-Vendor': 'mcnb_flash'
+        )
+    }
+}

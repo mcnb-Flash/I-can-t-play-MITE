@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "  /",
+    " /|",
+    "/?|"
+  ],
+  "key": {
+    "/": {
+      "item": "minecraft:stick"
+    },
+    "|": {
+      "item": "minecraft:string"
+    },
+    "?": {
+      "item": "icpm:netherite_nugget"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "icpm:netherite_fishing_rod"
+  }
+}

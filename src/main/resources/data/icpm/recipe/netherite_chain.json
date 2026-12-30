@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " ? ",
+    "? ?",
+    " ? "
+  ],
+  "key": {
+    "?": {
+      "item": "icpm:netherite_nugget"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "icpm:netherite_chain"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "icpm:vegetable_soup"
+    },
+    {
+      "item": "icpm:milk_bowl"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "item": "icpm:vegetable_soup_cream"
+  }
+}

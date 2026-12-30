@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "III",
+    "I I",
+    "I I"
+  ],
+  "key": {
+    "I": {
+      "item": "icpm:adamantium_ingot"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "icpm:adamantium_leggings"
+  }
+}

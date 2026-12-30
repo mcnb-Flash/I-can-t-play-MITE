@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "FS",
+    "s#"
+  ],
+  "key": {
+    "F": {
+      "item": "minecraft:flint"
+    },
+    "S": {
+      "tag": "icpm:cords"
+    },
+    "s": {
+      "item": "minecraft:stick"
+    },
+    "#": {
+      "item": "minecraft:cherry_log"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "icpm:flint_workbench"
+  }
+}

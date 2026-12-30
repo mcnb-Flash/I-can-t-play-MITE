@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:mushroom_stew"
+    },
+    {
+      "item": "icpm:milk_bowl"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "item": "icpm:mushroom_soup_cream"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "addition": {
+    "item": "minecraft:netherite_ingot"
+  },
+  "template": {
+    "item": "minecraft:netherite_upgrade_smithing_template"
+  },
+  "result": {
+    "count": 1,
+    "item": "icpm:netherite_mattock"
+  },
+  "type": "minecraft:smithing_transform",
+  "base": {
+    "item": "icpm:adamantium_mattock"
+  }
+}

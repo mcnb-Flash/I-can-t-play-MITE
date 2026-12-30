@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "C C",
+    "C C"
+  ],
+  "key": {
+    "C": {
+      "item": "icpm:iron_chain"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "icpm:iron_chainmail_boots"
+  }
+}

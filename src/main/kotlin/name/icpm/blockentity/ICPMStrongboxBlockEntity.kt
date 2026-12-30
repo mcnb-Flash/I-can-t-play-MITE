@@ -1,0 +1,102 @@
+package name.icpm.blockentity
+
+import name.icpm.block.ICPMStrongboxBlock
+import net.minecraft.core.BlockPos
+import net.minecraft.core.NonNullList
+import net.minecraft.nbt.CompoundTag
+import net.minecraft.network.chat.Component
+import net.minecraft.world.Container
+import net.minecraft.world.ContainerHelper
+import net.minecraft.world.MenuProvider
+import net.minecraft.world.entity.player.Inventory
+import net.minecraft.world.entity.player.Player
+import net.minecraft.world.inventory.AbstractContainerMenu
+import net.minecraft.world.inventory.ChestMenu
+import net.minecraft.world.item.ItemStack
+import net.minecraft.world.level.Level
+import net.minecraft.world.level.block.entity.BlockEntity
+import net.minecraft.world.level.block.state.BlockState
+import net.minecraft.world.Containers
+import java.util.UUID
+
+/**
+ * ICPM 金属箱（强箱）方块实体（1.6.4 TileEntityStrongbox）。
+ *
+ * - 27 槽容器，UI 用原版箱子界面（[ChestMenu.threeRows]）。
+ * - 记录放置者（owner，UUID），仅所有者（或创造模式）能打开。
+ * - 1.20.1 差异：NBT 用 [load] / [saveAdditional]（无 HolderLookup）；`Container` 接口方法签名对齐 1.20.1。
+ */
+class ICPMStrongboxBlockEntity(pos: BlockPos, state: BlockState) :
+    BlockEntity(ICPMBlockEntities.STRONGBOX.get(), pos, state), Container, MenuProvider {
+
+    private val items: NonNullList<ItemStack> = NonNullList.withSize(27, ItemStack.EMPTY)
+
+    var owner: UUID? = null
+        private set
+
+    fun setOwner(player: Player) {
+        owner = player.uuid
+        setChanged()
+    }
+
+    fun isOwner(player: Player): Boolean = owner == null || owner == player.uuid
+
+    // ==================== Container ====================
+
+    override fun getContainerSize(): Int = 27
+
+    override fun isEmpty(): Boolean = items.all { it.isEmpty }
+
+    override fun getItem(slot: Int): ItemStack = items[slot]
+
+    override fun removeItem(slot: Int, amount: Int): ItemStack = ContainerHelper.removeItem(items, slot, amount)
+
+    override fun removeItemNoUpdate(slot: Int): ItemStack = ContainerHelper.takeItem(items, slot)
+
+    override fun setItem(slot: Int, stack: ItemStack) {
+        items[slot] = stack
+        if (stack.count > maxStackSize) stack.count = maxStackSize
+        setChanged()
+    }
+
+    override fun stillValid(player: Player): Boolean {
+        val level = level ?: return false
+        if (level.getBlockEntity(getBlockPos()) !== this) return false
+        val p = getBlockPos()
+        return player.distanceToSqr(p.x + 0.5, p.y + 0.5, p.z + 0.5) <= 64.0
+    }
+
+    override fun clearContent() {
+        items.clear()
+    }
+
+    // ==================== MenuProvider（原版箱子 UI） ====================
+
+    override fun getDisplayName(): Component {
+        val metal = (level?.getBlockState(getBlockPos())?.block as? ICPMStrongboxBlock)?.metalName
+        return Component.translatable("container.icpm.strongbox.${metal ?: "iron"}")
+    }
+
+    override fun createMenu(id: Int, playerInventory: Inventory, player: Player): AbstractContainerMenu {
+        return ChestMenu.threeRows(id, playerInventory, this)
+    }
+
+    // ==================== NBT ====================
+
+    override fun load(tag: CompoundTag) {
+        super.load(tag)
+        items.clear()
+        ContainerHelper.loadAllItems(tag, items)
+        if (tag.hasUUID("owner")) owner = tag.getUUID("owner")
+    }
+
+    override fun saveAdditional(tag: CompoundTag) {
+        super.saveAdditional(tag)
+        ContainerHelper.saveAllItems(tag, items)
+        owner?.let { tag.putUUID("owner", it) }
+    }
+
+    fun dropContent(level: Level, pos: BlockPos) {
+        Containers.dropContents(level, pos, this)
+    }
+}

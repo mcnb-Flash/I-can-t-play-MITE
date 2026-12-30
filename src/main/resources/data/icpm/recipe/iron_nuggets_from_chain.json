@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "icpm:iron_chain"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "item": "minecraft:iron_nugget"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smoking",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 0.35,
+  "ingredient": {
+    "item": "icpm:dough"
+  },
+  "result": {
+    "item": "minecraft:bread"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "ambient_light": 0.1,
+  "bed_works": false,
+  "coordinate_scale": 1.0,
+  "effects": "minecraft:overworld",
+  "has_ceiling": true,
+  "has_raids": false,
+  "has_skylight": false,
+  "height": 192,
+  "infiniburn": "#minecraft:infiniburn_overworld",
+  "logical_height": 192,
+  "min_y": -64,
+  "monster_spawn_light_level": 7,
+  "monster_spawn_block_light_limit": 15,
+  "natural": false,
+  "piglin_safe": false,
+  "respawn_anchor_works": true,
+  "ultrawarm": false,
+  "creates_dragon_fight": false,
+  "_comment": "地下世界（简化版）：1.20.1 兼容的 dimension_type。坐标缩放由 ICPMPortalHandler 按 R196 法则（主世界<->地下世界 ×8 / ÷8；地下世界<->地狱 1:1）处理，与 coordinate_scale 无关。忠实世界生成（基岩天花板 / 地幔 / 深板岩层 / 自定义 noise_settings + biome + structures）需在后续「自定义世界生成」批次接入，此处先用可加载的 overworld noise + plains biome 占位，保证维度可进入。"
+}

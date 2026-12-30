@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "group": "mithril_ingot",
+  "ingredient": {
+    "item": "icpm:mithril_ore"
+  },
+  "result": {
+    "item": "icpm:mithril_ingot"
+  }
+}
